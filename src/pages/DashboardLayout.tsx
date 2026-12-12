@@ -3,8 +3,12 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router'
 import { useAuth } from '../auth/useAuth.ts'
 import './Dashboard.css'
 import Logo from '../components/Logo.tsx'
+import { GIFT_LINKS_NEW_UNTIL, useNotice } from '../lib/notices.ts'
 import { useGiftsAccess } from '../lib/useGiftsAccess.ts'
 import { Loading } from '../components/States.tsx'
+
+// Checked once per page load, which is plenty for a month-long label.
+const GIFT_LINKS_STILL_NEW = Date.now() < GIFT_LINKS_NEW_UNTIL
 
 const TABS = [
   { to: '/app', label: 'Overview', end: true },
@@ -20,6 +24,10 @@ export default function DashboardLayout() {
   const { signOut } = useAuth()
   const navigate = useNavigate()
   const { access } = useGiftsAccess()
+  const giftLinksNews = useNotice('gift-links')
+  const giftsLocked = access && !access.unlocked && !access.closed
+  // Gift links are new: say so on the tab for a month, or until they dismiss the announcement.
+  const giftsNew = !giftsLocked && access && !access.closed && giftLinksNews.showing && GIFT_LINKS_STILL_NEW
 
   return (
     <div className="page page--dashboard">
@@ -48,7 +56,8 @@ export default function DashboardLayout() {
             data-tour={t.label === 'Vendors' || t.label === 'Budget' ? undefined : `tab-${t.label.toLowerCase()}`}
           >
             {t.label}
-            {t.to === '/app/gifts' && access && !access.unlocked && !access.closed && <span className="tab-flag">Locked</span>}
+            {t.to === '/app/gifts' && giftsLocked && <span className="tab-flag">Locked</span>}
+            {t.to === '/app/gifts' && giftsNew && <span className="tab-flag">New</span>}
           </NavLink>
         ))}
       </nav>

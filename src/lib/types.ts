@@ -11,6 +11,8 @@ export type User = {
   /** The tour version they last finished; below currentTourVersion, they're shown what's new. */
   tourVersion: number
   currentTourVersion: number
+  /** Ids of new-feature announcements they've dismissed. */
+  dismissedNotices: string[]
 }
 
 export type Couple = {

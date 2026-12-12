@@ -464,3 +464,81 @@
 .dialog h2 {
   font-size: var(--text-xl);
 }
+
+/* A one-time announcement of a new feature (GiftLinksNews): a pop-up on the overview. */
+.news-dialog {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.news-dialog:not([open]) {
+  display: none;
+}
+
+.news-dialog h2,
+.news-dialog p {
+  margin: 0;
+}
+
+.news-dialog .actions {
+  margin-top: var(--space-3);
+}
+
+/* On a phone the buttons wrap; each then fills the width instead of hanging at uneven sizes. */
+.news-dialog .actions .btn {
+  flex: 1 1 auto;
+}
+
+.news-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.news-pill svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--text-muted);
+}
+
+/* Its one-line reminder at the top of the Gifts page. */
+.news-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin: 0 0 var(--space-6);
+}
+
+.news-line-label {
+  margin-right: var(--space-2);
+  padding: 0 var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+/* Keeps a hyphenated word such as "aso-ebi" on one line. */
+.no-break {
+  white-space: nowrap;
+}
