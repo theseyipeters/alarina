@@ -5,7 +5,7 @@ import { api, imageSrc } from '../lib/api.ts'
 import { MAX_QUANTITY, quantityLabel } from '../lib/asoEbi.ts'
 import { errorMessage } from '../lib/errors.ts'
 import { formatNaira, MAX_GIFT_NAIRA, MIN_GIFT_NAIRA } from '../lib/money.ts'
-import type { PublicInvitation, WishlistItem } from '../lib/types.ts'
+import type { GiftKind, PublicInvitation, WishlistItem } from '../lib/types.ts'
 import { MIN_CONTRIBUTION } from '../lib/wishlist.ts'
 
 const PRESETS = [5_000, 10_000, 20_000, 50_000]
@@ -27,6 +27,8 @@ type Props = {
   /** Prefilled from the guest's RSVP when we have it. */
   guest?: { name?: string; email?: string; phone?: string }
   rsvpToken?: string
+  /** Offer just one kind of gift: what a link made for that kind shows. Omitted, every kind is offered. */
+  only?: GiftKind
 }
 
 /**
@@ -35,9 +37,10 @@ type Props = {
  * pays the fee once and the couple receive exactly the sum of what was chosen. The fee isn't shown
  * here: Paystack's checkout shows the full amount, fee included.
  */
-export default function GiftBasket({ invitation, names, guest, rsvpToken }: Props) {
-  const items = invitation.asoEbi
-  const wishlist = invitation.wishlist
+export default function GiftBasket({ invitation, names, guest, rsvpToken, only }: Props) {
+  const items = !only || only === 'aso-ebi' ? invitation.asoEbi : []
+  const wishlist = !only || only === 'wishlist' ? invitation.wishlist : []
+  const cashOffered = invitation.giftsEnabled && (!only || only === 'cash')
   const [cash, setCash] = useState<number | 'other' | null>(null)
   const [other, setOther] = useState('')
   const [quantities, setQuantities] = useState<Record<string, number>>({})
@@ -99,7 +102,8 @@ export default function GiftBasket({ invitation, names, guest, rsvpToken }: Prop
           }),
           ...(wishLines.length > 0 && { wishlist: wishLines.map((l) => ({ itemId: l.key, amount: l.amount / 100 })) }),
           name,
-          email,
+          ...(email.trim() && { email: email.trim() }),
+          ...(only && { via: only }),
           ...(rsvpToken && { rsvpToken }),
         },
       )
@@ -110,7 +114,7 @@ export default function GiftBasket({ invitation, names, guest, rsvpToken }: Prop
     }
   }
 
-  if (!invitation.giftsEnabled && items.length === 0 && wishlist.length === 0) return null
+  if (!cashOffered && items.length === 0 && wishlist.length === 0) return null
 
   return (
     <section className="gift-offer" aria-labelledby="gift-title">
@@ -118,7 +122,7 @@ export default function GiftBasket({ invitation, names, guest, rsvpToken }: Prop
       <p className="muted">Give as much or as little as you like. {names} receive every naira you choose.</p>
 
       <form onSubmit={pay}>
-        {invitation.giftsEnabled && (
+        {cashOffered && (
           <fieldset className="basket-section">
             <legend>Cash gift</legend>
             <div className="amount-chips">
@@ -264,8 +268,12 @@ export default function GiftBasket({ invitation, names, guest, rsvpToken }: Prop
           </Field>
         )}
         {!guest?.email && (
-          <Field label="Email" hint="Paystack sends your receipt here.">
-            {(p) => <input {...p} type="email" autoComplete="email" required placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />}
+          <Field
+            label="Email"
+            optional={Boolean(only)}
+            hint={only ? 'Add it if you’d like Paystack to email you a receipt.' : 'Paystack sends your receipt here.'}
+          >
+            {(p) => <input {...p} type="email" autoComplete="email" required={!only} placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />}
           </Field>
         )}
         {!guest?.phone && chosenItems.length > 0 && (
@@ -289,7 +297,7 @@ export default function GiftBasket({ invitation, names, guest, rsvpToken }: Prop
               </div>
             </dl>
           ) : (
-            <p className="hint basket-empty">Choose what you’d like to give. You can mix as many as you like.</p>
+            <p className="hint basket-empty">Choose what you’d like to give.{!only && ' You can mix as many as you like.'}</p>
           )}
         </div>
 
@@ -300,7 +308,7 @@ export default function GiftBasket({ invitation, names, guest, rsvpToken }: Prop
             {busy ? 'Opening Paystack…' : 'Continue to payment'}
           </button>
         </div>
-        <p className="hint gift-note">Secure payment by Paystack, who add their fee at checkout. Your RSVP is already saved, whatever you decide.</p>
+        <p className="hint gift-note">Secure payment by Paystack, who add their fee at checkout. {!only && ' Your RSVP is already saved, whatever you decide.'}</p>
       </form>
     </section>
   )

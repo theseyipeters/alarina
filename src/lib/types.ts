@@ -174,10 +174,15 @@ export type ShareLinks = {
   links: { userId: string; name: string; isYou: boolean; link: string | null }[]
 }
 
+/** A gift link's kind, as it appears in its URL. */
+export type GiftKind = 'cash' | 'aso-ebi' | 'wishlist'
+
 export type GiftStatus = 'pending' | 'success' | 'failed' | 'abandoned'
 
 export type GiftsOverview = {
   configured: boolean
+  /** The gift link for this kind; null until the invitation is published. */
+  link: string | null
   feesConfirmed: boolean
   enabled: boolean
   payout: { bankName: string; accountName: string; accountLast4: string } | null
@@ -185,7 +190,9 @@ export type GiftsOverview = {
   contributions: {
     id: string
     guestName: string
-    guestEmail: string
+    guestEmail: string | null
+    /** The gift link they paid through; null when they gave from the invitation. */
+    via: GiftKind | null
     amount: number
     status: GiftStatus
     createdAt: string
@@ -195,6 +202,8 @@ export type GiftsOverview = {
 
 export type AsoEbiOverview = {
   configured: boolean
+  /** The gift link for this kind; null until the invitation is published. */
+  link: string | null
   feesConfirmed: boolean
   enabled: boolean
   hasPayout: boolean
@@ -203,7 +212,9 @@ export type AsoEbiOverview = {
   orders: {
     id: string
     guestName: string
-    guestEmail: string
+    guestEmail: string | null
+    /** The gift link they paid through; null when they gave from the invitation. */
+    via: GiftKind | null
     phone: string
     itemName: string
     unit: string
@@ -217,6 +228,8 @@ export type AsoEbiOverview = {
 
 export type WishlistOverview = {
   configured: boolean
+  /** The gift link for this kind; null until the invitation is published. */
+  link: string | null
   feesConfirmed: boolean
   enabled: boolean
   hasPayout: boolean
@@ -226,7 +239,9 @@ export type WishlistOverview = {
   gifts: {
     id: string
     guestName: string
-    guestEmail: string
+    guestEmail: string | null
+    /** The gift link they paid through; null when they gave from the invitation. */
+    via: GiftKind | null
     itemName: string
     amount: number
     status: GiftStatus
