@@ -4,6 +4,7 @@ import { useAuth } from '../auth/useAuth.ts'
 import ConfirmNames from '../components/ConfirmNames.tsx'
 import { Petals } from '../components/Celebration.tsx'
 import CopyLink from '../components/CopyLink.tsx'
+import { GiftLinksModal } from '../components/GiftLinksNews.tsx'
 import UnlockCallout from '../components/UnlockCallout.tsx'
 import Tour, { type TourStep } from '../components/Tour.tsx'
 import { api, ApiError } from '../lib/api.ts'
@@ -69,6 +70,7 @@ export default function Dashboard() {
   return (
     <div className="home">
       {tourOpen && <Tour steps={steps} onClose={endTour} />}
+      <GiftLinksModal published={w.status === 'published'} held={tourOpen} />
       <Hero wedding={w} onChange={setWedding} onTour={() => setTour(true)} />
 
       {w.status === 'published' && link && <Celebration link={link} />}
@@ -117,7 +119,7 @@ const tourSteps = (partner: string | null): TourStep[] => [
   {
     target: '[data-tour="tab-gifts"]',
     title: 'Gifts, if you want them',
-    text: 'Receive cash, sell aso-ebi or share a wishlist, with gifts from the gift shop too. Unlock Gifts once for ₦5,000, then add your bank account and switch on what you want.',
+    text: 'Receive cash, sell aso-ebi or share a wishlist, with gifts from the gift shop too. Unlock Gifts once for ₦5,000, then add your bank account and switch on what you want. Each kind has a gift link for people who can’t come.',
   },
   {
     target: '[data-tour="partner"]',

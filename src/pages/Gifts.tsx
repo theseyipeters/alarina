@@ -5,6 +5,8 @@ import { errorMessage } from '../lib/errors.ts'
 import { formatDate } from '../lib/format.ts'
 import { formatNaira } from '../lib/money.ts'
 import { refreshGiftsAccess, useGiftsAccess, type GiftsAccess } from '../lib/useGiftsAccess.ts'
+import { useWedding } from '../lib/useWedding.ts'
+import { GiftLinksLine } from '../components/GiftLinksNews.tsx'
 import { useTitle } from '../lib/useTitle.ts'
 import './Gifts.css'
 import { LoadError, Loading } from '../components/States.tsx'
@@ -24,6 +26,7 @@ export default function Gifts() {
   const [params, setParams] = useSearchParams()
   const reference = params.get('reference')
   const { access, failed, retry } = useGiftsAccess()
+  const [wedding] = useWedding()
   const [message, setMessage] = useState<string | null>(null)
 
   // Back from Paystack: confirm the payment with the server, then open Gifts or say what happened.
@@ -65,6 +68,7 @@ export default function Gifts() {
           Your wedding is over, so guests can no longer give. Everything you received stays here.
         </p>
       )}
+      <GiftLinksLine published={wedding.status === 'ready' && wedding.wedding?.status === 'published'} />
       <nav className="tabs tabs--sub" aria-label="Kinds of gift">
         {KINDS.map((k) => (
           <NavLink key={k.to} to={k.to} end={k.end} className="tab">
@@ -122,7 +126,8 @@ function UnlockPrompt({ access, message }: { access: GiftsAccess; message: strin
       ) : (
       <p className="muted">
         One payment of {formatNaira(access.price)}, once, for your whole wedding. Then guests can send you cash, order
-        aso-ebi and give from your wishlist, and everything they give goes straight to your account.
+        aso-ebi and give from your wishlist, and you get gift links for people who can’t come. Everything they give
+        goes straight to your account.
       </p>
       )}
       {message && <p role="status" className="alert alert--info">{message}</p>}

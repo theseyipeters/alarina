@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import CopyLink from '../components/CopyLink.tsx'
 import UnlockCallout from '../components/UnlockCallout.tsx'
+import { useGiftsAccess } from '../lib/useGiftsAccess.ts'
 import { api, ApiError } from '../lib/api.ts'
 import { errorMessage } from '../lib/errors.ts'
 import type { ShareLinks } from '../lib/types.ts'
@@ -17,6 +18,7 @@ const whatsapp = (link: string) =>
 export default function Share() {
   useTitle('Share your invitation')
   const [state, setState] = useState<State>({ status: 'loading' })
+  const { access } = useGiftsAccess()
 
   const load = useCallback(
     () =>
@@ -93,6 +95,13 @@ export default function Share() {
         <p className="muted">For anyone else. Replies through this link aren’t marked with a side; you can set it later.</p>
         <CopyLink link={data.generalLink} label="General invitation link" event="invite_link_copied" />
       </section>
+
+      {access?.unlocked && !access.closed && (
+        <p className="muted">
+          Want to share gift links too? They’re on your <Link to="/app/gifts">Gifts page</Link>, one each for cash,
+          aso-ebi and your wishlist, for anyone who’d like to give but can’t come.
+        </p>
+      )}
     </div>
   )
 }
