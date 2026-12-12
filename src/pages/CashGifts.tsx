@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router'
+import GiftLinkCard from '../components/GiftLinkCard.tsx'
 import PayoutAccount from '../components/PayoutAccount.tsx'
 import { EmptyState, LoadError, Loading } from '../components/States.tsx'
 import { api, ApiError } from '../lib/api.ts'
@@ -79,6 +80,8 @@ export default function CashGifts() {
         />
         <GiftSwitch data={data} onChange={load} />
       </div>
+
+      <GiftLinkCard kind="cash" link={data.link} enabled={data.enabled} />
 
       <CashGiftSuggestions data={data} onChange={load} />
       <GiftList data={data} />
@@ -214,6 +217,7 @@ function GiftList({ data }: { data: GiftsOverview }) {
                 {new Intl.DateTimeFormat('en-NG', { day: 'numeric', month: 'short', year: 'numeric' }).format(
                   new Date(c.paidAt ?? c.createdAt),
                 )}
+                {c.via && ' · Gift link'}
               </span>
             </span>
             <span

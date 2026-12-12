@@ -4,6 +4,7 @@ import AmountInput from '../components/AmountInput.tsx'
 import Field from '../components/Field.tsx'
 import ImageField from '../components/ImageField.tsx'
 import { EmptyState, LoadError, Loading } from '../components/States.tsx'
+import GiftLinkCard from '../components/GiftLinkCard.tsx'
 import { api, ApiError, imageSrc } from '../lib/api.ts'
 import { errorMessage } from '../lib/errors.ts'
 import { formatNaira, nairaInput } from '../lib/money.ts'
@@ -63,6 +64,8 @@ export default function Wishlist() {
         <Items items={data.items} onChange={load} />
         <WishlistSwitch data={data} onChange={load} />
       </div>
+
+      <GiftLinkCard kind="wishlist" link={data.link} enabled={data.enabled && data.items.length > 0} />
 
       <Gifts data={data} />
     </div>
@@ -329,6 +332,7 @@ function Gifts({ data }: { data: WishlistOverview }) {
                 {new Intl.DateTimeFormat('en-NG', { day: 'numeric', month: 'short', year: 'numeric' }).format(
                   new Date(g.paidAt ?? g.createdAt),
                 )}
+                {g.via && ' · Gift link'}
               </span>
             </span>
             <span
