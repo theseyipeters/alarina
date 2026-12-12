@@ -190,7 +190,7 @@ export type GiftsOverview = {
   contributions: {
     id: string
     guestName: string
-    guestEmail: string | null
+    guestEmail: string
     /** The gift link they paid through; null when they gave from the invitation. */
     via: GiftKind | null
     amount: number
@@ -212,7 +212,7 @@ export type AsoEbiOverview = {
   orders: {
     id: string
     guestName: string
-    guestEmail: string | null
+    guestEmail: string
     /** The gift link they paid through; null when they gave from the invitation. */
     via: GiftKind | null
     phone: string
@@ -239,7 +239,7 @@ export type WishlistOverview = {
   gifts: {
     id: string
     guestName: string
-    guestEmail: string | null
+    guestEmail: string
     /** The gift link they paid through; null when they gave from the invitation. */
     via: GiftKind | null
     itemName: string

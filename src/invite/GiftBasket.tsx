@@ -102,7 +102,7 @@ export default function GiftBasket({ invitation, names, guest, rsvpToken, only }
           }),
           ...(wishLines.length > 0 && { wishlist: wishLines.map((l) => ({ itemId: l.key, amount: l.amount / 100 })) }),
           name,
-          ...(email.trim() && { email: email.trim() }),
+          email,
           ...(only && { via: only }),
           ...(rsvpToken && { rsvpToken }),
         },
@@ -268,12 +268,8 @@ export default function GiftBasket({ invitation, names, guest, rsvpToken, only }
           </Field>
         )}
         {!guest?.email && (
-          <Field
-            label="Email"
-            optional={Boolean(only)}
-            hint={only ? 'Add it if you’d like Paystack to email you a receipt.' : 'Paystack sends your receipt here.'}
-          >
-            {(p) => <input {...p} type="email" autoComplete="email" required={!only} placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />}
+          <Field label="Email" hint="Paystack sends your receipt here.">
+            {(p) => <input {...p} type="email" autoComplete="email" required placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />}
           </Field>
         )}
         {!guest?.phone && chosenItems.length > 0 && (

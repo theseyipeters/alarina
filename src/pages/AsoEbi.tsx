@@ -339,8 +339,7 @@ function Orders({ data }: { data: AsoEbiOverview }) {
                 {o.via && ' · Gift link'}
               </span>
               <span className="hint">
-                <a href={`tel:${o.phone.replace(/[^\d+]/g, '')}`}>{o.phone}</a>
-                {o.guestEmail && ` · ${o.guestEmail}`}
+                <a href={`tel:${o.phone.replace(/[^\d+]/g, '')}`}>{o.phone}</a> · {o.guestEmail}
               </span>
             </span>
             <span

@@ -32,7 +32,7 @@ type State =
 
 /**
  * A gift link: one kind of gift on its own page, for people who give without replying to the
- * invitation, such as someone who can't come. No RSVP is needed, and email is optional.
+ * invitation, such as someone who can't come. No RSVP is needed.
  */
 export default function GiveGift() {
   const { slug = '', kind = '' } = useParams()

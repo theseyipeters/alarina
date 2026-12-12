@@ -11,7 +11,7 @@ const whatsapp = (link: string, kind: keyof typeof WHAT) =>
 
 /**
  * The gift link for one kind of gift: for people who'd like to give without replying to the
- * invitation, such as someone who can't come. They don't need to RSVP, and email is optional.
+ * invitation, such as someone who can't come. They don't need to RSVP.
  */
 export default function GiftLinkCard({ kind, link, enabled }: { kind: keyof typeof WHAT; link: string | null; enabled: boolean }) {
   return (
