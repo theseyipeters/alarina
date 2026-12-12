@@ -11,6 +11,8 @@ export type User = {
   /** The tour version they last finished; below currentTourVersion, they're shown what's new. */
   tourVersion: number
   currentTourVersion: number
+  /** Ids of new-feature announcements they've dismissed. */
+  dismissedNotices: string[]
 }
 
 export type Couple = {
@@ -175,10 +177,15 @@ export type ShareLinks = {
   links: { userId: string; name: string; isYou: boolean; link: string | null }[]
 }
 
+/** A gift link's kind, as it appears in its URL. */
+export type GiftKind = 'cash' | 'aso-ebi' | 'wishlist'
+
 export type GiftStatus = 'pending' | 'success' | 'failed' | 'abandoned'
 
 export type GiftsOverview = {
   configured: boolean
+  /** The gift link for this kind; null until the invitation is published. */
+  link: string | null
   feesConfirmed: boolean
   enabled: boolean
   cashGiftSuggestions: number[]
@@ -188,6 +195,8 @@ export type GiftsOverview = {
     id: string
     guestName: string
     guestEmail: string
+    /** The gift link they paid through; null when they gave from the invitation. */
+    via: GiftKind | null
     amount: number
     status: GiftStatus
     createdAt: string
@@ -197,6 +206,8 @@ export type GiftsOverview = {
 
 export type AsoEbiOverview = {
   configured: boolean
+  /** The gift link for this kind; null until the invitation is published. */
+  link: string | null
   feesConfirmed: boolean
   enabled: boolean
   hasPayout: boolean
@@ -206,6 +217,8 @@ export type AsoEbiOverview = {
     id: string
     guestName: string
     guestEmail: string
+    /** The gift link they paid through; null when they gave from the invitation. */
+    via: GiftKind | null
     phone: string
     itemName: string
     unit: string
@@ -219,6 +232,8 @@ export type AsoEbiOverview = {
 
 export type WishlistOverview = {
   configured: boolean
+  /** The gift link for this kind; null until the invitation is published. */
+  link: string | null
   feesConfirmed: boolean
   enabled: boolean
   hasPayout: boolean
@@ -229,6 +244,8 @@ export type WishlistOverview = {
     id: string
     guestName: string
     guestEmail: string
+    /** The gift link they paid through; null when they gave from the invitation. */
+    via: GiftKind | null
     itemName: string
     amount: number
     status: GiftStatus

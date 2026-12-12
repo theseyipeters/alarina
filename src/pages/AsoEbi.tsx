@@ -5,6 +5,7 @@ import Field from '../components/Field.tsx'
 import ImageField from '../components/ImageField.tsx'
 import Select from '../components/Select.tsx'
 import { EmptyState, LoadError, Loading } from '../components/States.tsx'
+import GiftLinkCard from '../components/GiftLinkCard.tsx'
 import { api, ApiError, imageSrc } from '../lib/api.ts'
 import { MAX_PRICE_NAIRA, MIN_PRICE_NAIRA, quantityLabel, UNITS, type AsoEbiUnit } from '../lib/asoEbi.ts'
 import { errorMessage } from '../lib/errors.ts'
@@ -65,6 +66,8 @@ export default function AsoEbi() {
         <Items items={data.items} onChange={load} />
         <AsoEbiSwitch data={data} onChange={load} />
       </div>
+
+      <GiftLinkCard kind="aso-ebi" link={data.link} enabled={data.enabled && data.items.length > 0} />
 
       <Orders data={data} />
     </div>
@@ -333,6 +336,7 @@ function Orders({ data }: { data: AsoEbiOverview }) {
                 {new Intl.DateTimeFormat('en-NG', { day: 'numeric', month: 'short', year: 'numeric' }).format(
                   new Date(o.paidAt ?? o.createdAt),
                 )}
+                {o.via && ' · Gift link'}
               </span>
               <span className="hint">
                 <a href={`tel:${o.phone.replace(/[^\d+]/g, '')}`}>{o.phone}</a> · {o.guestEmail}

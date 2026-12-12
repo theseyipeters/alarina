@@ -13,7 +13,7 @@ export default function UnlockCallout({ where }: { where: 'overview' | 'share' }
       <p className="muted">
         {where === 'share'
           ? 'Send your invitation now. Gifts appear for guests as soon as you unlock them, and guests who replied earlier can give from their private reply link.'
-          : 'Unlock Gifts to let guests send cash, order aso-ebi and give from your wishlist. It’s a one-time payment for your whole wedding.'}
+          : 'Unlock Gifts to let guests send cash, order aso-ebi and give from your wishlist, with gift links for people who can’t come. It’s a one-time payment for your whole wedding.'}
       </p>
       <Link to="/app/gifts" className="btn">Unlock Gifts · {formatNaira(access.price)}</Link>
     </section>

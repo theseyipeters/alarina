@@ -27,6 +27,7 @@ const CashGifts = lazy(() => import('./pages/CashGifts.tsx'))
 const AsoEbi = lazy(() => import('./pages/AsoEbi.tsx'))
 const Wishlist = lazy(() => import('./pages/Wishlist.tsx'))
 const GiftResult = lazy(() => import('./pages/GiftResult.tsx'))
+const GiveGift = lazy(() => import('./pages/GiveGift.tsx'))
 const ForgotPassword = lazy(() => import('./pages/ForgotPassword.tsx'))
 const ResetPassword = lazy(() => import('./pages/ResetPassword.tsx'))
 const Marketplace = lazy(() => import('./pages/Marketplace.tsx'))
@@ -62,6 +63,7 @@ export default function App() {
               <Route path="/partner/accept/:token" element={<AcceptInvite />} />
               <Route path="/invite/:slug" element={<Invitation />} />
               <Route path="/invite/:slug/gift" element={<GiftResult />} />
+              <Route path="/invite/:slug/give/:kind" element={<GiveGift />} />
               <Route path="/rsvp/:token" element={<EditRsvp />} />
               <Route path="/marketplace" element={<Marketplace />} />
               <Route path="/marketplace/:slug" element={<VendorPage />} />
