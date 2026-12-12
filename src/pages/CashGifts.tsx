@@ -81,9 +81,9 @@ export default function CashGifts() {
         <GiftSwitch data={data} onChange={load} />
       </div>
 
-      <CashGiftSuggestions data={data} onChange={load} />
       <GiftLinkCard kind="cash" link={data.link} enabled={data.enabled} />
 
+      <CashGiftSuggestions data={data} onChange={load} />
       <GiftList data={data} />
     </div>
   )
